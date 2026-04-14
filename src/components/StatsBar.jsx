@@ -27,29 +27,28 @@ export default function StatsBar() {
       }
     }
     loadStats();
-    const interval = setInterval(loadStats, 15000); // Poll every 15s
+    const interval = setInterval(loadStats, 15000);
     return () => clearInterval(interval);
   }, [getGlobalStats]);
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-5xl mx-auto px-4 mb-10 relative z-10">
-      <StatCard title="Total Flips" value={stats.flips} suffix="" icon="🔄" />
-      <StatCard title="Total Wagered" value={stats.wagered} suffix=" STX" icon="💰" />
-      <StatCard title="Contract Pool" value={stats.pool} suffix=" STX" icon="🏦" />
-      <StatCard title="Biggest Win" value={stats.biggest} suffix=" STX" icon="🏆" />
+    <div className="grid grid-cols-4 gap-1.5 w-full mb-4 relative z-10">
+      <StatCard title="Flips" value={stats.flips} icon="🔄" />
+      <StatCard title="Wagered" value={stats.wagered} icon="💰" />
+      <StatCard title="Pool" value={stats.pool} icon="🏦" />
+      <StatCard title="Big Win" value={stats.biggest} icon="🏆" />
     </div>
   );
 }
 
-function StatCard({ title, value, suffix, icon }) {
+function StatCard({ title, value, icon }) {
   return (
-    <div className="bg-[#111111] border border-[rgba(247,147,26,0.2)] rounded-2xl p-5 flex flex-col items-center justify-center text-center transition-all duration-300 ease-in-out hover:border-[rgba(247,147,26,0.6)] hover:bg-[rgba(247,147,26,0.05)]">
-      <div className="text-3xl mb-2">{icon}</div>
-      <div className="font-bebas text-bitcoin text-[1.6rem] tracking-[0.1em] flex items-baseline gap-1">
-        {value.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-        <span className="text-sm">{suffix}</span>
+    <div className="bg-[#111111] border border-white/10 rounded-lg p-2 flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-bitcoin/30">
+      <div className="text-base mb-0.5">{icon}</div>
+      <div className="font-bebas text-bitcoin text-[1.1rem] tracking-wider">
+        {value.toLocaleString(undefined, { maximumFractionDigits: 1 })}
       </div>
-      <div className="text-[10px] text-white/30 uppercase tracking-widest mt-1">
+      <div className="text-[7px] text-white/30 uppercase tracking-wider">
         {title}
       </div>
     </div>

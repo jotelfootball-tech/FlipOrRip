@@ -17,8 +17,8 @@ export function useWallet() {
     }
   }, []);
 
-  const login = () => {
-    authenticate();
+  const login = (walletId) => {
+    authenticate(walletId);
   };
 
   const logout = () => {
